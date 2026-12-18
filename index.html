@@ -82,6 +82,7 @@ section{padding:96px 0;position:relative}
 .cl-band small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .cl-band svg{width:38px;height:38px}
 .look{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass2);box-shadow:0 10px 30px -12px rgba(0,0,0,.35);font:700 12px "Plus Jakarta Sans",sans-serif;backdrop-filter:blur(10px)}
+.look[hidden]{display:none}
 .look button{border:0;border-radius:999px;padding:8px 12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .look button[aria-pressed=true]{background:#39AC00;color:#04200a}
 @media (max-width:860px){.cl-cards{grid-template-columns:minmax(0,1fr)}.look{bottom:84px}}
@@ -657,7 +658,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
   </div>
 </section>
-<div class="look" role="group" aria-label="Design" translate="no"><button type="button" data-look="covers">Design A</button><button type="button" data-look="classic">Design B</button></div>
+<div class="look" hidden role="group" aria-label="Design" translate="no"><button type="button" data-look="covers">Design A</button><button type="button" data-look="classic">Design B</button></div>
 <footer><div class="word" aria-hidden="true" translate="no">GREEN HANDS</div><div class="wrap"><span>© Green Hands · A global meeting point for people, needs and the SDGs · Prototype · Photos: <a href="https://unsplash.com" style="color:inherit">Unsplash</a></span><span><a href="#safety">Trust &amp; safety</a> · Terms · Privacy · Law enforcement requests · Report a concern</span></div></footer>
 
 <style>
@@ -1151,7 +1152,7 @@ const classic={
 const classicHTML=(vn,c,k)=>`<div class="bx clas" style="background-image:url(${PH(c.ph)})"><div class="cl-in"><span class="tag">Green Hands</span><h1>${k.h}</h1><p>${c.p}</p><div class="row2"><a class="btn" href="${c.btn[0]}">${c.btn[1]}</a><a class="btn line" href="${k.second[0]}">${k.second[1]}</a></div></div></div>
 <div class="cl-sec"><h2 class="cl-h">Ways to help</h2><div class="cl-cards">${k.cards.map(x=>`<a class="cl-card" href="${x[3]}"><div class="im" style="background-image:url(${PH(x[0])})"></div><div class="tx"><b>${x[1]}</b><p>${x[2]}</p><span class="more">Learn more »</span></div></a>`).join('')}</div>
 <div class="cl-band"><i data-lucide="quote"></i><q>Every gift goes straight to the person who needs it. We connect people. We never hold the money.</q><small>The Green Hands promise</small></div></div>`;
-let look=(new URLSearchParams(location.search).get('look'))||(()=>{try{return localStorage.getItem('gh-look')}catch(e){return null}})()||'covers';
+let look=(new URLSearchParams(location.search).get('look'))||(()=>{try{return null}catch(e){return null}})()||'classic';
 const covers={
  match:{ph:'volunteers',no:'01',t:['Swipe to',' help'],pins:[[6,10,'heart','Swipe right','Help a verified need'],[64,8,'shield-check','Every card','Checked by a local partner'],[70,44,'eye-off','Quiet mode','Help without being seen'],[8,46,'map-pin','Near you','Needs in your area']],p:'Real people, real needs, one at a time. Swipe right to help, left to skip.',btn:['#deck','Start matching']},
  give:{ph:'food-kids',no:'05',t:['Give',' directly'],pins:[[6,10,'utensils','Meals','Paid to the kitchen'],[66,8,'graduation-cap','School','Paid to the school'],[68,44,'smartphone','Mobile money','Straight to the family'],[7,46,'receipt','Receipt','Proof it was delivered']],p:'Meet a verified need yourself. Green Hands connects you and never holds the money.',btn:['#calc','See what your gift becomes']},
@@ -1160,7 +1161,7 @@ const covers={
 const coverHTML=c=>`<div class="bx cov"><div class="cv-top"><span>Green Hands<i></i>No. ${c.no}</span><span>Giving and receiving, face to face</span></div><h1 class="cv-h">${c.t[0]}<em>${c.t[1]}</em></h1><div class="cv-ph" style="background-image:url(${PH(c.ph)})">${c.pins.map(p=>`<span class="hp" style="left:${p[0]}%;top:${p[1]}%"><i><i data-lucide="${p[2]}"></i></i><span><small>${p[3]}</small><b>${p[4]}</b></span></span>`).join('')}<div class="cv-foot"><div class="cv-av" aria-hidden="true"><span style="background:#08CB00"><i data-lucide="hand-heart"></i></span><span style="background:#e8365a"><i data-lucide="users"></i></span><span style="background:#1f7ae0"><i data-lucide="leaf"></i></span></div><p>${c.p}</p><div class="row2"><a class="btn" href="${c.btn[0]}">${c.btn[1]}</a></div></div></div></div>`;
 const fitCov=()=>{document.querySelectorAll('.cv-h').forEach(h=>{const w=h.parentElement.clientWidth-8;if(w<50)return;h.style.fontSize='100px';h.style.fontSize=Math.max(34,Math.min(230,97*w/h.scrollWidth))+'px'})};
 addEventListener('resize',()=>requestAnimationFrame(fitCov));
-const setLook=l=>{look=l;try{localStorage.setItem('gh-look',l)}catch(e){}document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===l));const vn=(location.hash||'#home').slice(1);const bh=bannerHTML(vn);if(bh){$('#vban .wrap').innerHTML=bh;ic();setTimeout(fitCov,30)}};
+const setLook=l=>{look=l;document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===l));const vn=(location.hash||'#home').slice(1);const bh=bannerHTML(vn);if(bh){$('#vban .wrap').innerHTML=bh;ic();setTimeout(fitCov,30)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b)setLook(b.dataset.look)});
 setTimeout(()=>document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===look)),0);
 const bannerHTML=(vn,txt)=>{
