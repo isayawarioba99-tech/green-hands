@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<circle cx="32" cy="32" r="31" fill="#eaf7e3"/>
-<g id="h">
-<path d="M5 27c-1.8 0-3 1.4-3 3.2C2 47 15 60 32 60l0-7c-9.5 0-16.4-5.4-19-13.4-.6-1.9-.9-4-.9-6.1V24c0-1.7-1.3-3-3-3s-3 1.3-3 3v6.6C8 28.6 6.7 27 5 27Z" fill="#13852f"/>
-<path d="M14 37.5c2.6 8 9.5 13.5 18 13.5v9C15 60 2 47 2 30.2 2 28.4 3.2 27 5 27c1.7 0 3 1.6 3 3.6 0 3 2.4 5.3 6 6.9Z" fill="#2fae3f"/>
-</g>
-<use href="#h" transform="matrix(-1 0 0 1 64 0)"/>
-<path d="M22.5 45c0-6 4.2-10.5 9.5-10.5s9.5 4.5 9.5 10.5Z" fill="#e8365a"/>
-<circle cx="32" cy="27" r="5.2" fill="#ffd23f"/>
-<path d="M14.5 47c0-4.6 3-8 6.8-8s6.8 3.4 6.8 8Z" fill="#1f7ae0"/>
-<circle cx="21.3" cy="33.4" r="3.8" fill="#ff8a1f"/>
-<path d="M35.9 47c0-4.6 3-8 6.8-8s6.8 3.4 6.8 8Z" fill="#22b8d8"/>
-<circle cx="42.7" cy="33.4" r="3.8" fill="#ff8a1f"/>
-<path d="M32 8c-4 3-5.5 6.5-4 10.5 4-1 5.7-4.5 4-10.5Z" fill="#4cc23a"/>
-<path d="M32 8c4 3 5.5 6.5 4 10.5-4-1-5.7-4.5-4-10.5Z" fill="#13852f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39AC00"/><stop offset="1" stop-color="#1f6b00"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#f)"/><path d="M13 27c0 13 8.5 22 19 22s19-9 19-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M20 30c1 7.5 5.5 12 12 12s11-4.5 12-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M32 39c-8-4-9.5-13 0-24 9.5 11 8 20 0 24Z" fill="#fff"/><path d="M32 37V22" stroke="#2a7d00" stroke-width="1.8" stroke-linecap="round"/></svg>
