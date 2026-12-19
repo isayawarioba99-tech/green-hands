@@ -905,6 +905,15 @@ dialog::backdrop{background:rgba(10,20,40,.35);backdrop-filter:blur(6px)}
 #botBtn{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--ink);font:700 15px "Plus Jakarta Sans",sans-serif;animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(31,122,90,.15),0 20px 50px -20px rgba(10,20,40,.35)}}
 #botBtn .face{width:44px;height:44px;border-radius:50%;background:#2a7d00;display:grid;place-items:center}
+#botBtn{background:rgba(8,40,14,.42)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(18px) saturate(160%)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important;box-shadow:0 14px 34px -12px rgba(4,32,10,.55),inset 0 1px 0 rgba(255,255,255,.22)!important;padding:5px 20px 5px 5px!important;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+#botBtn .face{width:48px!important;height:48px!important;background:radial-gradient(circle at 35% 30%,#ffffff,#e4f6d8 70%)!important;box-shadow:0 0 0 3px rgba(57,172,0,.45),0 6px 14px rgba(0,0,0,.2)}
+#botBtn .wave{transform-origin:24px 42px;animation:ghWave 4s ease-in-out infinite}
+#botBtn .lf{transform-origin:38px 10px;animation:ghLeaf 4s ease-in-out infinite}
+#botBtn:hover .wave{animation-duration:1.2s}
+@keyframes ghWave{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-14deg)}74%{transform:rotate(12deg)}82%{transform:rotate(-10deg)}90%{transform:rotate(6deg)}}
+@keyframes ghLeaf{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg) translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){#botBtn .wave,#botBtn .lf{animation:none}}
+
 #bot{padding:0;position:fixed;right:18px;bottom:86px;z-index:41;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;background:var(--glass2)}
 #bot.open{display:flex}
 .bhead{display:flex;align-items:center;gap:12px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
@@ -927,7 +936,7 @@ dialog::backdrop{background:rgba(10,20,40,.35);backdrop-filter:blur(6px)}
 .flash{animation:fl 1.6s ease-out}@keyframes fl{0%{box-shadow:0 0 0 4px var(--cad)}100%{box-shadow:0 0 0 0 transparent}}
 #toast{bottom:96px}
 </style>
-<button id="botBtn" class="glass" aria-expanded="false" aria-controls="bot"><span class="face"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 20c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 7-6" stroke="#ffd23f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>Ask Hope</button>
+<button id="botBtn" class="glass" aria-expanded="false" aria-controls="bot"><span class="face"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3EC70B"/><stop offset="1" stop-color="#1f6b00"/></linearGradient></defs><g class="wave"><g fill="url(#hg)"><rect x="12.5" y="10" width="5" height="19" rx="2.5"/><rect x="18.2" y="6.5" width="5.2" height="22" rx="2.6"/><rect x="24.1" y="8" width="5" height="20" rx="2.5"/><rect x="29.6" y="12.5" width="4.6" height="16" rx="2.3"/><rect x="12.5" y="21" width="21.7" height="20" rx="8.5"/><rect x="11.3" y="21" width="5.6" height="17" rx="2.8" transform="rotate(-34 14.1 36)"/></g><path d="M16 33c3 2.6 9.5 2.6 13 0" stroke="#bff0a0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></g><path class="lf" d="M36 4c5 1 7 5 6 10-5-1-7-5-6-10Zm0 0 5 8" fill="#ffd23f" stroke="#e0a800" stroke-width=".8" stroke-linejoin="round"/></svg></span>Ask Hope</button>
 <section id="bot" class="glass" aria-label="Hope bot" role="dialog">
   <div class="bhead"><span class="face" style="width:40px;height:40px;border-radius:50%;background:#2a7d00;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 20c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 7-6" stroke="#ffd23f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><div><b>Hope bot</b><div class="tag">Step-by-step help with Green Hands</div></div><button class="bclose" id="bclose" aria-label="Close Hope bot">×</button></div>
   <div id="blog" aria-live="polite"></div>
