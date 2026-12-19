@@ -59,8 +59,15 @@ section{padding:96px 0;position:relative}
 @media (max-width:760px){.hp:nth-of-type(2),.hp:nth-of-type(3),.hp:nth-of-type(4){display:none}.hp{padding:5px 12px 5px 5px}.hp>i{width:28px;height:28px}.cv-top span:last-child{display:none}}
 @media (prefers-reduced-motion:reduce){.hp{animation:none}}
 .bx.clas{min-height:clamp(440px,52vw,620px);background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;padding:clamp(28px,5vw,64px) 20px}
-.bx.clas::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,8,.25) 0%,rgba(4,26,8,.15) 35%,rgba(4,26,8,.78) 100%)}
-.bx.clas>*{position:relative}
+.cl-bg{position:absolute;inset:-2%;background-size:cover;background-position:center;z-index:0;animation:clZoom 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes clZoom{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.bx.clas::before{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,8,.25) 0%,rgba(4,26,8,.15) 35%,rgba(4,26,8,.78) 100%)}
+.bx.clas>*{position:relative}.bx.clas>.cl-bg{position:absolute}.bx.clas>.cl-in{z-index:2}
+.cl-in>*{animation:clUp .8s cubic-bezier(.2,.8,.2,1) both}.cl-in>*:nth-child(2){animation-delay:.12s}.cl-in>*:nth-child(3){animation-delay:.24s}.cl-in>*:nth-child(4){animation-delay:.36s}
+@keyframes clUp{from{opacity:0;transform:translateY(22px)}}
+.cl-sec .cl-h{animation:clUp .8s .3s both}.cl-card{animation:clUp .8s cubic-bezier(.2,.8,.2,1) both}.cl-card:nth-child(1){animation-delay:.4s}.cl-card:nth-child(2){animation-delay:.52s}.cl-card:nth-child(3){animation-delay:.64s}
+.cl-card .im{transition:transform .6s}.cl-card:hover .im{transform:scale(1.06)}.cl-card{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.cl-bg,.cl-in>*,.cl-card,.cl-sec .cl-h{animation:none}}
 .cl-in{max-width:760px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .cl-in .tag{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
 .cl-in h1{font:700 clamp(36px,5.2vw,68px)/1.06 "Plus Jakarta Sans",sans-serif;letter-spacing:-1.2px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
@@ -1151,7 +1158,7 @@ const classic={
  give:{h:'Give directly, see it delivered',cardsH:'Where your gift goes',second:['#match','Find a need'],cards:[['food-kids','Meals for children','Paid straight to the school kitchen.','#calc'],['home','Shelter','Rent or repairs paid to the landlord or builder.','#calc'],['installer','Clean energy','Solar light installed in a family home.','#calc']]},
  sdgs:{h:'Every act of help moves a global goal',second:['#companies','For companies'],cards:[['water','Clean water','Goal 6: water close to home for every family.','#sdg'],['farmer','Zero hunger','Goal 2: food grown and shared locally.','#sdg'],['school','Quality education','Goal 4: every child in a classroom.','#sdg']]},
  safety:{h:'Safe for the giver and the receiver',cardsH:'How we protect people',second:['#help','Ask safely'],cards:[['care','Protected people','Every helper is verified before meeting anyone.','#trust'],['portrait','Your privacy','Only one verified local partner sees your details.','#trust'],['team','Local partners','Trusted groups check every need on the ground.','#trust']]}};
-const classicHTML=(vn,c,k)=>`<div class="bx clas" style="background-image:url(${PH(c.ph)})"><div class="cl-in"><span class="tag">Green Hands</span><h1>${k.h}</h1><p>${c.p}</p><div class="row2"><a class="btn" href="${c.btn[0]}">${c.btn[1]}</a><a class="btn line" href="${k.second[0]}">${k.second[1]}</a></div></div></div>
+const classicHTML=(vn,c,k)=>`<div class="bx clas"><div class="cl-bg" style="background-image:url(${PH(c.ph)})"></div><div class="cl-in"><span class="tag">Green Hands</span><h1>${k.h}</h1><p>${c.p}</p><div class="row2"><a class="btn" href="${c.btn[0]}">${c.btn[1]}</a><a class="btn line" href="${k.second[0]}">${k.second[1]}</a></div></div></div>
 ${k.cardsH?`<div class="cl-sec"><h2 class="cl-h">${k.cardsH}</h2><div class="cl-cards">${k.cards.map(x=>`<a class="cl-card" href="${x[3]}"><div class="im" style="background-image:url(${PH(x[0])})"></div><div class="tx"><b>${x[1]}</b><p>${x[2]}</p><span class="more">Learn more »</span></div></a>`).join('')}</div></div>`:''}`;
 let look=document.documentElement.dataset.look=(new URLSearchParams(location.search).get('look'))||(()=>{try{return null}catch(e){return null}})()||'classic';
 const covers={
