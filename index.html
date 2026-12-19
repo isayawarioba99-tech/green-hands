@@ -171,6 +171,22 @@ header nav.glass{gap:12px}
 .ntile[aria-pressed=true] i.ck::after{content:"";width:10px;height:6px;border-left:3px solid #04200a;border-bottom:3px solid #04200a;transform:rotate(-45deg) translate(1px,-1px)}
 dialog:has(.ntiles){width:min(760px,calc(100% - 24px))}
 @media (max-width:600px){.ntiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ntile span{font-size:15px}}
+header nav.glass{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(22px) saturate(170%)!important;-webkit-backdrop-filter:blur(22px) saturate(170%)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 18px 40px -22px rgba(10,40,20,.35),inset 0 1px 0 rgba(255,255,255,.6)!important;transition:background .35s,border-color .35s,box-shadow .35s}
+header .logo,header .links a,header .pick select,header .acct{transition:color .35s,background .35s,border-color .35s}
+body.ovp header nav.glass{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header .links{border:1px solid transparent;border-radius:14px;padding:2px 3px}
+header nav.glass{gap:10px}
+.links a{padding:10px 8px}
+body.ovp header .links{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:2px 3px;backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+body.ovp header .links a[aria-current=page]{background:rgba(255,255,255,.95)!important;color:#04200a!important}
+body.ovp header nav>.btn[data-open=need],body.ovp header .btn[data-open=need]{background:#fff!important;color:#04200a!important}
+body.ovp header .logo svg circle:first-child{fill:rgba(255,255,255,.92)}
+body.ovp header .logo,body.ovp header .links a:not([aria-current=page]){color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+body.ovp header .links a:not([aria-current=page]):hover{background:rgba(255,255,255,.16)}
+body.ovp header .pick select{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+body.ovp header .pick select option{color:#0a2414}
+body.ovp header .acct{color:#fff!important;border-color:rgba(255,255,255,.75)!important}
+#hopeBtn,.hope-fab{backdrop-filter:blur(16px) saturate(150%)}
 </style>
 </head>
 <body>
@@ -1326,7 +1342,10 @@ const fitCov=()=>{document.querySelectorAll('.cv-h').forEach(h=>{const w=h.paren
 addEventListener('resize',()=>requestAnimationFrame(fitCov));
 {const fb=document.querySelector('.fh-bg');if(fb)fb.style.backgroundImage=HI('food-hands',2400)}
 window.pullUp=()=>document.querySelectorAll('.fh,.bx.clas').forEach(el=>{if(!el.offsetParent)return;const cur=parseFloat(getComputedStyle(el).marginTop)||0;const t=el.getBoundingClientRect().top+scrollY;if(Math.abs(t)>1)el.style.marginTop=(cur-t)+'px'});
-addEventListener('resize',()=>requestAnimationFrame(window.pullUp));addEventListener('hashchange',()=>setTimeout(window.pullUp,60));setTimeout(window.pullUp,50);
+addEventListener('resize',()=>requestAnimationFrame(window.pullUp));
+/* Glass header: clear over full-screen photos, frosted light glass elsewhere */
+const ovp=()=>{const el=[...document.querySelectorAll('.fh,.bx.clas')].find(e=>e.offsetParent);const on=!!el&&scrollY<el.getBoundingClientRect().height+scrollY-el.getBoundingClientRect().bottom+el.offsetHeight-96;document.body.classList.toggle('ovp',!!el&&el.getBoundingClientRect().bottom>96)};
+addEventListener('scroll',ovp,{passive:true});addEventListener('hashchange',()=>setTimeout(ovp,80));setTimeout(ovp,60);setTimeout(ovp,600);addEventListener('hashchange',()=>setTimeout(window.pullUp,60));setTimeout(window.pullUp,50);
 const setLook=l=>{look=document.documentElement.dataset.look=l;document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===l));const vn=(location.hash||'#home').slice(1);const bh=bannerHTML(vn);if(bh){$('#vban .wrap').innerHTML=bh;ic();setTimeout(fitCov,30)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b)setLook(b.dataset.look)});
 setTimeout(()=>document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===look)),0);
@@ -1414,7 +1433,7 @@ blocks.forEach(e=>{e.dataset.v=e.id==='explore'||e.querySelector('.cta')?'all':(
 $('#xgrid').innerHTML=views.map((v,i)=>`<a class="glass" href="#${v[0]}"><span class="sw" style="--c:${paints[i%8]};width:46px;height:46px"><i data-lucide="${v[2]}"></i></span>${v[1]}</a>`).join('');
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';const vn=views.some(v=>v[0]===h)?h:(vmap[h]||'home');
  blocks.forEach(e=>{e.hidden=!(e.dataset.v===vn||e.dataset.v==='all')});
- const vb=$('#vban');vb.hidden=vn==='home';const bh=bannerHTML(vn);if(bh){$('#vban .wrap').innerHTML=bh;ic();setTimeout(fitCov,30);setTimeout(fitCov,400);setTimeout(()=>window.pullUp&&pullUp(),40)}else if(!$('#vbt')){$('#vban .wrap').innerHTML=vbDefault}const vbp={match:'volunteers',communities:'team',help:'food-hands',jobs:'farmer',give:'food-kids',sdgs:'water',companies:'solar',safety:'portrait'};if($('.vb'))$('.vb').style.backgroundImage=vbp[vn]?`linear-gradient(100deg,rgba(9,80,28,.92) 0%,rgba(15,168,42,.75) 45%,rgba(166,224,26,.15) 100%),url(${PH(vbp[vn])})`:'';if(vn!=='home'&&!bh){const V=views.find(v=>v[0]===vn);$('#vbt').textContent=vtext[vn][0];$('#vbo').textContent=V[1];$('#vbtag').textContent=V[1];$('#vbp').textContent=vtext[vn][1];$('#vbi').innerHTML=`<i data-lucide="${V[2]}"></i>`;ic()}
+ const vb=$('#vban');vb.hidden=vn==='home';const bh=bannerHTML(vn);if(bh){$('#vban .wrap').innerHTML=bh;ic();setTimeout(fitCov,30);setTimeout(fitCov,400);setTimeout(()=>{window.pullUp&&pullUp();typeof ovp==='function'&&ovp()},40)}else if(!$('#vbt')){$('#vban .wrap').innerHTML=vbDefault}const vbp={match:'volunteers',communities:'team',help:'food-hands',jobs:'farmer',give:'food-kids',sdgs:'water',companies:'solar',safety:'portrait'};if($('.vb'))$('.vb').style.backgroundImage=vbp[vn]?`linear-gradient(100deg,rgba(9,80,28,.92) 0%,rgba(15,168,42,.75) 45%,rgba(166,224,26,.15) 100%),url(${PH(vbp[vn])})`:'';if(vn!=='home'&&!bh){const V=views.find(v=>v[0]===vn);$('#vbt').textContent=vtext[vn][0];$('#vbo').textContent=V[1];$('#vbtag').textContent=V[1];$('#vbp').textContent=vtext[vn][1];$('#vbi').innerHTML=`<i data-lucide="${V[2]}"></i>`;ic()}
  document.querySelectorAll('#vlinks a,#xgrid a').forEach(a=>a.getAttribute('href')==='#'+vn?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const tgt=document.getElementById(h);
  if(tgt&&!views.some(v=>v[0]===h)&&tgt!==blocks.find(b=>b.dataset.v===vn))tgt.scrollIntoView({block:'start'});else scrollTo({top:0});
