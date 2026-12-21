@@ -214,6 +214,8 @@ body.ovp header .pick select option{color:#0a2414}
 body.ovp header .acct{color:#fff!important;border-color:rgba(255,255,255,.75)!important}
 #hopeBtn,.hope-fab{backdrop-filter:blur(16px) saturate(150%)}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8014992463096071" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-8014992463096071">
 </head>
 <body>
 
@@ -1636,9 +1638,8 @@ document.getElementById('sdgrp').onclick=go;addEventListener('resize',()=>{if(!r
 /* Google AdSense: paste your publisher ID (ca-pub-...) and one display ad-unit slot ID below.
    While client is empty, no Google code loads. Ads appear only in .ad-zone blocks on Home, SDGs and Companies,
    never in request forms, the help boards or the Hope chat. */
-const ADS={client:'',slot:''};
+const ADS={client:'ca-pub-8014992463096071',slot:''};
 (()=>{if(!/^ca-pub-\d{10,20}$/.test(ADS.client))return;
-const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;document.head.appendChild(sc);
 if(!ADS.slot)return;
 const fill=z=>{if(z.dataset.filled||z.closest('[hidden]'))return;z.dataset.filled=1;z.classList.add('on');
 z.innerHTML='<span class="ad-l">'+(lang==='sw'?'Tangazo':'Advertisement')+'</span><ins class="adsbygoogle" style="display:block" data-ad-client="'+ADS.client+'" data-ad-slot="'+ADS.slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
