@@ -4,8 +4,8 @@ Green Hands is a green, SDG-linked meeting point. It connects people who need he
 
 Green Hands never holds money. Givers pay recipients or vendors directly.
 
-Developed in Tanzania. This repository holds the clickable prototype.
+Developed in Tanzania. This repository holds the Green Hands Africa website.
 
-**Live prototype:** https://isayawarioba99-tech.github.io/green-hands/
+**Live site:** https://greenhandsafrica.com
 
 Photos: Unsplash (see img/CREDITS.txt). SDG icons: United Nations Sustainable Development Goals.
