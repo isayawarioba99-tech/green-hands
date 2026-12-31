@@ -36,7 +36,7 @@ a{color:inherit}
 .brand b{font:400 24px/1 Pacifico,cursive;color:var(--g)}
 .brand small{display:block;font-size:9px;font-weight:800;letter-spacing:.42em;color:var(--deep);margin-top:4px;padding-left:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.lsel{appearance:none;-webkit-appearance:none;border:1px solid rgba(20,33,15,.18);background:rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2314210F%27 stroke-width=%272.5%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center/14px;font:600 14px Figtree,sans-serif;color:var(--ink);height:44px;padding:0 34px 0 16px;border-radius:999px;cursor:pointer}</style>
 </head>
 <body>
 
@@ -68,7 +68,7 @@ a{color:inherit}
   <a class="brand" href="index.html" aria-label="Green Hands Africa home"><img src="img/badge.svg" alt=""><span><b translate="no">Green Hands</b><small translate="no">AFRICA</small></span></a>
   <nav aria-label="Main"><a href="app.html#help" data-sw="Pata msaada">Get help</a><a href="app.html#give" data-sw="Toa">Give</a><a href="app.html#jobs" data-sw="Kazi">Jobs</a><a href="app.html#communities" data-sw="Jumuiya">Communities</a><a href="about.html" data-sw="Kuhusu sisi">About us</a></nav>
   <div class="nend">
-    <div class="lng" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sw">SW</button></div>
+    <select class="lsel" data-langsel aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
     <a class="pill" href="app.html?open=need#help" data-sw="Omba msaada">Ask for help</a>
     <button class="mbtn" type="button" id="mopen" aria-label="Open menu" data-sw-label="Fungua menyu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>

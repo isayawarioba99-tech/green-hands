@@ -12,6 +12,10 @@
     $$('[data-sw-alt]').forEach(el => { el.alt = el.dataset.swAlt; });
     $$('[data-sw-label]').forEach(el => el.setAttribute('aria-label', el.dataset.swLabel));
   }
+  $$('[data-langsel]').forEach(sel => {
+    sel.value = lang;
+    sel.addEventListener('change', () => { try { localStorage.setItem('tm-lang', sel.value); } catch (e) {} location.reload(); });
+  });
   $$('[data-lang]').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.lang === lang);
     b.addEventListener('click', () => { try { localStorage.setItem('tm-lang', b.dataset.lang); } catch (e) {} location.reload(); });
