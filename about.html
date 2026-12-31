@@ -28,29 +28,48 @@ a{color:inherit}
 .brand b{font:400 23px/1 Pacifico,cursive}
 .brand small{display:block;font-size:9px;font-weight:800;letter-spacing:.42em;margin-top:4px;padding-left:3px;color:#c9f0b0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.lsel{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%272.5%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center/14px;font:600 14px Figtree,sans-serif;color:#fff;height:44px;padding:0 34px 0 16px;border-radius:999px;cursor:pointer}.lsel option{color:#14210F}</style>
+.lsel{appearance:none;-webkit-appearance:none;border:1px solid rgba(20,33,15,.18);background:rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2314210F%27 stroke-width=%272.5%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center/14px;font:600 14px Figtree,sans-serif;color:var(--ink);height:44px;padding:0 34px 0 16px;border-radius:999px;cursor:pointer}.nav .brand{color:inherit}.nav .brand b{color:var(--g)}.nav .brand small{color:var(--deep)}.nav .pill{background:var(--g);color:#fff}</style>
 </head>
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s,box-shadow .35s}
-.top.solid{background:var(--deep);box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:78px}
-.top nav{display:flex;gap:clamp(14px,2.4vw,34px);color:#fff;font-weight:600}
-.top nav a{text-decoration:none;opacity:.9}.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
-.top .r{display:flex;gap:8px;align-items:center}
-.lng{display:flex;border-radius:999px;background:rgba(255,255,255,.16);padding:3px}
-.lng button{border:0;background:transparent;font:700 13px Figtree,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer;color:#fff}
-.lng button[aria-pressed=true]{background:#fff;color:var(--deep)}
-.top .pill{min-height:44px;background:var(--gold);color:var(--night);font-size:15px;padding:0 20px}
-@media(max-width:900px){.top nav{display:none}}
-@media(max-width:480px){.top .pill{display:none}.brand b{font-size:20px}.brand img{width:36px;height:36px}}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 10px 40px rgba(20,33,15,.08);transition:background .35s}
+.nav.solid{background:rgba(255,255,255,.96)}
+.nav nav{display:flex;gap:4px;font-weight:500;font-size:16px}@media(min-width:1100px){.nav nav{position:absolute;left:50%;transform:translateX(-50%)}}
+.nav nav a{text-decoration:none;position:relative;padding:8px 14px}
+.nav nav a::after{content:"";position:absolute;left:14px;right:calc(100% - 14px);bottom:2px;height:2px;background:var(--g2);transition:right .3s}
+.nav nav a:hover::after,.nav nav a[aria-current=page]::after{right:14px}.nav nav a[aria-current=page]{color:var(--deep)}
+.nav .nend{display:flex;align-items:center;gap:8px}
+.lng{display:flex;border-radius:999px;background:rgba(20,33,15,.06);padding:3px}
+.lng button{border:0;background:transparent;font:700 13px Figtree,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.lng button[aria-pressed=true]{background:var(--ink);color:#fff}
+.nav .pill{min-height:44px;padding:0 20px;font-size:15px}
+.mbtn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.mbtn svg{width:20px;height:20px}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(14,30,10,.45);display:none}
+.sheet.open{display:block}
+.sheet div{position:absolute;top:12px;left:12px;right:12px;background:#fff;border-radius:30px;padding:26px 24px 24px;display:grid;gap:4px;animation:drop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-20px)}}
+.sheet a{font-size:24px;font-weight:500;text-decoration:none;padding:10px 4px;border-bottom:1px solid #eee}
+.sheet .pill{margin-top:14px;border:0}
+.sheet .x{justify-self:end;border:0;background:#f0f0ea;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(max-width:980px){.nav{flex-wrap:wrap;border-radius:28px;padding:8px 10px 6px 16px}.nav nav{order:5;width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.nav nav::-webkit-scrollbar{display:none}.nav nav a{flex:none}}
+@media(max-width:520px){.nav{padding:8px 8px 8px 14px}.nav .pill{display:none}.brand img{width:38px;height:38px}.brand b{font-size:20px}}
 </style>
-<header class="top" data-nav><div class="wrap">
+<header class="nav" data-nav>
   <a class="brand" href="index.html" aria-label="Green Hands Africa home"><img src="img/badge.svg" alt=""><span><b translate="no">Green Hands</b><small translate="no">AFRICA</small></span></a>
-  <nav aria-label="Main"><a href="index.html" data-sw="Nyumbani">Home</a><a href="app.html#help" data-sw="Pata msaada">Get help</a><a href="app.html#give" data-sw="Toa">Give</a><a href="#team" data-sw="Timu">Team</a><a href="#contact" data-sw="Mawasiliano">Contact</a></nav>
-  <div class="r"><select class="lsel" data-langsel aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option></select><a class="pill" href="app.html?open=need#help" data-sw="Omba msaada">Ask for help</a></div>
-</div></header>
+  <nav aria-label="Main"><a href="app.html#help" data-sw="Pata msaada">Get help</a><a href="app.html#give" data-sw="Toa">Give</a><a href="app.html#jobs" data-sw="Kazi">Jobs</a><a href="app.html#communities" data-sw="Jumuiya">Communities</a><a href="about.html" data-sw="Kuhusu sisi" aria-current="page">About us</a></nav>
+  <div class="nend">
+    <select class="lsel" data-langsel aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
+    <a class="pill" href="app.html?open=need#help" data-sw="Omba msaada">Ask for help</a>
+    <button class="mbtn" type="button" id="mopen" aria-label="Open menu" data-sw-label="Fungua menyu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div>
+  <button class="x" type="button" id="mclose" aria-label="Close menu">✕</button>
+  <a href="app.html#help" data-sw="Pata msaada">Get help</a><a href="app.html#give" data-sw="Toa">Give</a><a href="app.html#jobs" data-sw="Kazi">Jobs</a><a href="app.html#communities" data-sw="Jumuiya">Communities</a><a href="about.html" data-sw="Kuhusu sisi">About us</a>
+  <a class="pill" href="app.html?open=need#help" data-sw="Omba msaada">Ask for help</a>
+</div></div>
 
 <style>
 .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--night)}
@@ -183,6 +202,7 @@ a{color:inherit}
 
 <style>.hope{position:fixed;right:18px;bottom:18px;z-index:35;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#e4f6d8 70%);box-shadow:0 0 0 3px rgba(57,172,0,.45),0 10px 26px rgba(0,0,0,.22);transition:transform .25s}.hope:hover{transform:scale(1.07)}.hope .wave{transform-origin:24px 42px;animation:ghWave 4s ease-in-out infinite}@keyframes ghWave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-8deg)}}</style>
 <a class="hope" href="app.html?hope=1#home" aria-label="Ask Hope, our helper" data-sw-label="Muulize Hope, msaidizi wetu" title="Ask Hope"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3EC70B"/><stop offset="1" stop-color="#1f6b00"/></linearGradient></defs><g class="wave"><g fill="url(#hg2)"><rect x="12.5" y="10" width="5" height="19" rx="2.5"/><rect x="18.2" y="6.5" width="5.2" height="22" rx="2.6"/><rect x="24.1" y="8" width="5" height="20" rx="2.5"/><rect x="29.6" y="12.5" width="4.6" height="16" rx="2.3"/><rect x="12.5" y="21" width="21.7" height="20" rx="8.5"/><rect x="11.3" y="21" width="5.6" height="17" rx="2.8" transform="rotate(-34 14.1 36)"/></g><path d="M16 33c3 2.6 9.5 2.6 13 0" stroke="#bff0a0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></g><path class="lf" d="M36 4c5 1 7 5 6 10-5-1-7-5-6-10Zm0 0 5 8" fill="#ffd23f" stroke="#e0a800" stroke-width=".8" stroke-linejoin="round"/></svg></a>
+<script>{const sh=document.getElementById('sheet');document.getElementById('mopen').onclick=()=>sh.classList.add('open');document.getElementById('mclose').onclick=()=>sh.classList.remove('open');sh.addEventListener('click',e=>{if(e.target===sh||e.target.tagName==='A')sh.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')sh.classList.remove('open')})}</script>
 <script src="team.js"></script>
 <script>
 {

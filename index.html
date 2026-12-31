@@ -43,10 +43,10 @@ a{color:inherit}
 <style>
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 10px 40px rgba(20,33,15,.08);transition:background .35s}
 .nav.solid{background:rgba(255,255,255,.96)}
-.nav nav{display:flex;gap:clamp(12px,2vw,30px);font-weight:500;font-size:16px}
-.nav nav a{text-decoration:none;position:relative;padding:6px 0}
-.nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--g2);transition:right .3s}
-.nav nav a:hover::after{right:0}
+.nav nav{display:flex;gap:4px;font-weight:500;font-size:16px}@media(min-width:1100px){.nav nav{position:absolute;left:50%;transform:translateX(-50%)}}
+.nav nav a{text-decoration:none;position:relative;padding:8px 14px}
+.nav nav a::after{content:"";position:absolute;left:14px;right:calc(100% - 14px);bottom:2px;height:2px;background:var(--g2);transition:right .3s}
+.nav nav a:hover::after,.nav nav a[aria-current=page]::after{right:14px}.nav nav a[aria-current=page]{color:var(--deep)}
 .nav .nend{display:flex;align-items:center;gap:8px}
 .lng{display:flex;border-radius:999px;background:rgba(20,33,15,.06);padding:3px}
 .lng button{border:0;background:transparent;font:700 13px Figtree,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer;color:var(--ink)}
@@ -61,7 +61,7 @@ a{color:inherit}
 .sheet a{font-size:24px;font-weight:500;text-decoration:none;padding:10px 4px;border-bottom:1px solid #eee}
 .sheet .pill{margin-top:14px;border:0}
 .sheet .x{justify-self:end;border:0;background:#f0f0ea;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
-@media(max-width:980px){.nav nav{display:none}.mbtn{display:grid;place-items:center}}
+@media(max-width:980px){.nav{flex-wrap:wrap;border-radius:28px;padding:8px 10px 6px 16px}.nav nav{order:5;width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.nav nav::-webkit-scrollbar{display:none}.nav nav a{flex:none}}
 @media(max-width:520px){.nav{padding:8px 8px 8px 14px}.nav .pill{display:none}.brand img{width:38px;height:38px}.brand b{font-size:20px}}
 </style>
 <header class="nav" data-nav>
