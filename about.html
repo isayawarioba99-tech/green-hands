@@ -35,7 +35,7 @@ a{color:inherit}
 <style>
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 10px 40px rgba(20,33,15,.08);transition:background .35s}
 .nav.solid{background:rgba(255,255,255,.96)}
-.nav nav{display:flex;gap:4px;font-weight:500;font-size:16px}@media(min-width:1100px){.nav nav{position:absolute;left:50%;transform:translateX(-50%)}}
+.nav nav{display:flex;gap:4px;font-weight:500;font-size:16px}
 .nav nav a{text-decoration:none;position:relative;padding:8px 14px}
 .nav nav a::after{content:"";position:absolute;left:14px;right:calc(100% - 14px);bottom:2px;height:2px;background:var(--g2);transition:right .3s}
 .nav nav a:hover::after,.nav nav a[aria-current=page]::after{right:14px}.nav nav a[aria-current=page]{color:var(--deep)}
@@ -43,7 +43,7 @@ a{color:inherit}
 .lng{display:flex;border-radius:999px;background:rgba(20,33,15,.06);padding:3px}
 .lng button{border:0;background:transparent;font:700 13px Figtree,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer;color:var(--ink)}
 .lng button[aria-pressed=true]{background:var(--ink);color:#fff}
-.nav .pill{min-height:44px;padding:0 20px;font-size:15px}
+.nav .pill{min-height:44px;padding:0 20px;font-size:15px}@media(min-width:981px){.nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:12px}.nav nav{justify-self:center}.nav .nend{justify-self:end}}@media(max-width:1350px) and (min-width:981px){.nav nav a{padding:8px 9px;font-size:15px}}@media(max-width:1180px) and (min-width:981px){.nav nav a{padding:8px 6px;font-size:14px}.nav .lsel{max-width:130px}}
 .mbtn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
 .mbtn svg{width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(14,30,10,.45);display:none}
