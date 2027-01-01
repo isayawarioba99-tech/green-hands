@@ -203,6 +203,7 @@ a{color:inherit}
 <style>.hope{position:fixed;right:18px;bottom:18px;z-index:35;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#e4f6d8 70%);box-shadow:0 0 0 3px rgba(57,172,0,.45),0 10px 26px rgba(0,0,0,.22);transition:transform .25s}.hope:hover{transform:scale(1.07)}.hope .wave{transform-origin:24px 42px;animation:ghWave 4s ease-in-out infinite}@keyframes ghWave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-8deg)}}</style>
 <a class="hope" href="app.html?hope=1#home" aria-label="Ask Hope, our helper" data-sw-label="Muulize Hope, msaidizi wetu" title="Ask Hope"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3EC70B"/><stop offset="1" stop-color="#1f6b00"/></linearGradient></defs><g class="wave"><g fill="url(#hg2)"><rect x="12.5" y="10" width="5" height="19" rx="2.5"/><rect x="18.2" y="6.5" width="5.2" height="22" rx="2.6"/><rect x="24.1" y="8" width="5" height="20" rx="2.5"/><rect x="29.6" y="12.5" width="4.6" height="16" rx="2.3"/><rect x="12.5" y="21" width="21.7" height="20" rx="8.5"/><rect x="11.3" y="21" width="5.6" height="17" rx="2.8" transform="rotate(-34 14.1 36)"/></g><path d="M16 33c3 2.6 9.5 2.6 13 0" stroke="#bff0a0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></g><path class="lf" d="M36 4c5 1 7 5 6 10-5-1-7-5-6-10Zm0 0 5 8" fill="#ffd23f" stroke="#e0a800" stroke-width=".8" stroke-linejoin="round"/></svg></a>
 <script>{const sh=document.getElementById('sheet');document.getElementById('mopen').onclick=()=>sh.classList.add('open');document.getElementById('mclose').onclick=()=>sh.classList.remove('open');sh.addEventListener('click',e=>{if(e.target===sh||e.target.tagName==='A')sh.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')sh.classList.remove('open')})}</script>
+<script src="i18n.js"></script>
 <script src="team.js"></script>
 <script>
 {
@@ -210,8 +211,8 @@ a{color:inherit}
   const order = ['rose','rachel','kelvin','janeth','isaya'];
   const pos = { rose:'m1', rachel:'m2', kelvin:'m3', janeth:'m4', isaya:'m5' };
   const by = Object.fromEntries(TEAM.map(p => [p.k, p]));
-  document.getElementById('fly').innerHTML = order.map((k, i) => { const p = by[k]; return `<a class="mate ${pos[k]}" href="#p-${k}" style="--d:${0.25 + i * 0.18}s"><span class="ph"><img src="team/${k}.jpg" alt="${p.n}"></span><span class="tg"><b>${p.n}</b><small>${sw ? p.tsw : p.t}</small></span></a>`; }).join('');
-  document.getElementById('people').innerHTML = TEAM.map(p => `<article class="person rv" id="p-${p.k}"><img src="team/${p.k}.jpg" alt="${p.n}" loading="lazy"><div><b>${p.n}</b><em>${sw ? p.tsw : p.t}</em></div><p>${sw ? p.lsw : p.l}</p></article>`).join('');
+  document.getElementById('fly').innerHTML = order.map((k, i) => { const p = by[k]; return `<a class="mate ${pos[k]}" href="#p-${k}" style="--d:${0.25 + i * 0.18}s"><span class="ph"><img src="team/${k}.jpg" alt="${p.n}"></span><span class="tg"><b>${p.n}</b><small>${teamText(p)[0]}</small></span></a>`; }).join('');
+  document.getElementById('people').innerHTML = TEAM.map(p => `<article class="person rv" id="p-${p.k}"><img src="team/${p.k}.jpg" alt="${p.n}" loading="lazy"><div><b>${p.n}</b><em>${teamText(p)[0]}</em></div><p>${teamText(p)[1]}</p></article>`).join('');
 }
 </script>
 <script src="motion.js"></script>

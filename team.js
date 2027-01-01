@@ -16,3 +16,8 @@ const TEAM = [
     l: 'Checks every request so that help reaches real people.',
     lsw: 'Anakagua kila ombi ili msaada uwafikie watu halisi.' }
 ];
+
+const GH_LANG = (() => { try { return localStorage.getItem('tm-lang') || 'en'; } catch (e) { return 'en'; } })();
+/* [title, line] for a team member in the visitor's language */
+const teamText = p => GH_LANG === 'sw' ? [p.tsw, p.lsw]
+  : (typeof I18N !== 'undefined' && I18N[GH_LANG] && I18N[GH_LANG].team[p.k]) ? I18N[GH_LANG].team[p.k] : [p.t, p.l];

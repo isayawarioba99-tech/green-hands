@@ -3,22 +3,24 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Language: English / Kiswahili (shared with the app through localStorage 'tm-lang')
+  // Language (shared with the app through localStorage 'tm-lang')
+  const LANGS = [['en','English'],['sw','Kiswahili'],['fr','Français'],['es','Español'],['pt','Português'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['id','Bahasa Indonesia'],['de','Deutsch']];
   let lang = 'en';
-  try { lang = localStorage.getItem('tm-lang') === 'sw' ? 'sw' : 'en'; } catch (e) {}
+  try { lang = localStorage.getItem('tm-lang') || 'en'; } catch (e) {}
+  if (!LANGS.some(l => l[0] === lang)) lang = 'en';
+  document.documentElement.lang = lang;
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  const dict = (typeof I18N !== 'undefined' && I18N[lang]) ? I18N[lang].s : null;
   if (lang === 'sw') {
-    document.documentElement.lang = 'sw';
     $$('[data-sw]').forEach(el => { el.textContent = el.dataset.sw; });
-    $$('[data-sw-alt]').forEach(el => { el.alt = el.dataset.swAlt; });
     $$('[data-sw-label]').forEach(el => el.setAttribute('aria-label', el.dataset.swLabel));
+  } else if (dict) {
+    $$('[data-sw]').forEach(el => { const t = dict[el.textContent.trim()]; if (t) el.textContent = t; });
   }
   $$('[data-langsel]').forEach(sel => {
+    sel.innerHTML = LANGS.map(l => `<option value="${l[0]}" lang="${l[0]}">${l[1]}</option>`).join('');
     sel.value = lang;
     sel.addEventListener('change', () => { try { localStorage.setItem('tm-lang', sel.value); } catch (e) {} location.reload(); });
-  });
-  $$('[data-lang]').forEach(b => {
-    b.setAttribute('aria-pressed', b.dataset.lang === lang);
-    b.addEventListener('click', () => { try { localStorage.setItem('tm-lang', b.dataset.lang); } catch (e) {} location.reload(); });
   });
 
   // Reveal on scroll
